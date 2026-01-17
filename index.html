@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harinee J • Software Engineer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --dark: #020817;
+            --dark-2: #0a0f17;
+            --dark-3: #11171f;
+            --text: #e2e8f0;
+            --text-light: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 72px;
+            border-bottom: 1px solid rgba(99, 102, 241, .1);
+            background: rgba(2, 8, 23, .97);
+            backdrop-filter: saturate(1.8);
+            z-index: 1000;
+            transition: all 0.2s;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            height: 100%;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 13px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 42px;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all .1s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        .nav-link.active {
+            color: white;
+        }
+
+        .nav-link.active:after {
+            content: "";
+            position: absolute;
+            bottom: -23px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--primary);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-resume {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 0 22px;
+            height: 42px;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 22px;
+            cursor: pointer;
+            transition: all .2s;
+            user-select: none;
+        }
+
+        .btn-resume:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-0.5px);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 72px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            left: -25%;
+            top: -35%;
+            width: 650px;
+            height: 650px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 80%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 64px;
+            align-items: center;
+            min-height: calc(100vh - 72px);
+        }
+
+        .hero-text {
+            padding-bottom: 60px;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            letter-spacing: -.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            opacity: .85;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-eyebrow::after {
+            content: "";
+            display: block;
+            height: 1px;
+            width: 72px;
+            background: var(--primary);
+            opacity: .85;
+        }
+
+        .hero-name {
+            font-size: 72px;
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: -0.022em;
+            margin: 8px 0 14px;
+        }
+
+        .hero-role {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -.25px;
+        }
+
+        .hero-company {
+            font-size: 15px;
+            opacity: .75;
+            margin-bottom: 34px;
+            line-height: 1.55;
+        }
+
+        .hero-tagline {
+            font-size: 17px;
+            line-height: 1.58;
+            max-width: 520px;
+            color: var(--text-light);
+            margin-bottom: 44px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            height: 54px;
+            padding: 0 34px 0 38px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+            user-select: none;
+            transition: all 0.2s cubic-bezier(0.23,1,0.32,1);
+            border: 0;
+            color: white;
+            background: var(--primary-dark);
+            box-shadow: 0 6px 15px rgba(79, 70, 229, .32);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.015);
+            box-shadow: 0 10px 22px rgba(79, 70, 229, .42);
+        }
+
+        .btn-secondary {
+            height: 54px;
+            padding: 0 26px;
+            border: 1px solid rgba(148, 163, 184, .38);
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all .2s;
+            color: var(--text-light);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .profile-frame {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 13px solid var(--dark-2);
+            box-shadow: inset 0 0 0 1px rgba(148,163,184,.16),
+                       0 24px 54px -4px rgb(0,0,0,.76);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(.95) contrast(1.06);
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            width: 94px;
+            height: 94px;
+            border: 7px solid var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: black;
+            font-size: 11px;
+            font-weight: 900;
+            box-shadow: 0 3px 11px rgb(0 0 0 / 24%);
+        }
+
+        section {
+            padding: 118px 0 86px;
+        }
+
+        .section-header {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(241, 245, 249, .065);
+            margin-bottom: 38px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 850;
+            letter-spacing: -.014em;
+            line-height: 1;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            opacity: .68;
+            padding-left: 4px;
+            margin-top: 6px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ABOUT */
+        #about .container {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 68px;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 15px;
+            line-height: 1.62;
+            color: var(--text-light);
+        }
+
+        .about-text p {
+            margin-bottom: 28px;
+        }
+
+        .about-highlight {
+            margin: 42px 0 18px;
+            display: flex;
+            gap: 72px;
+        }
+
+        .highlight-num {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 6px;
+            color: white;
+        }
+
+        .highlight-label {
+            font-size: 13px;
+            line-height: 1.4;
+            opacity: .75;
+            font-weight: 500;
+        }
+
+        .about-cta {
+            margin-top: 44px;
+        }
+
+        /* SKILLS */
+        #skills {
+            background: var(--dark-2);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 26px 18px;
+            margin-top: 8px;
+        }
+
+        .skill-card {
+            background: var(--dark-3);
+            border: 1px solid rgba(99, 102, 241, 0.085);
+            height: 138px;
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all .25s;
+            cursor: default;
+            user-select: none;
+        }
+
+        .skill-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-9px);
+            box-shadow: 0 18px 29px rgb(99 102 241 / 11%);
+        }
+
+        .skill-emoji {
+            font-size: 32px;
+            margin-bottom: 16px;
+            line-height: .85;
+        }
+
+        .skill-name {
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: -.15px;
+        }
+
+        /* EXPERIENCE */
+        .timeline {
+            position: relative;
+            margin-left: 38px;
+            padding-bottom: 40px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 11px;
+            top: 6px;
+            bottom: 0;
+            width: 3px;
+            background: rgba(148,163,184,0.135);
+            border-radius: 10px;
+        }
+
+        .exp-item {
+            margin-bottom: 68px;
+            position: relative;
+            display: flex;
+            gap: 34px;
+        }
+
+        .exp-dot {
+            width: 26px;
+            height: 26px;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 6px;
+            background: var(--dark);
+            z-index: 1;
+            position: relative;
+        }
+
+        .exp-content {
+            flex: 1;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(241,245,249,.055);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 11px;
+        }
+
+        .exp-role {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -.25px;
+        }
+
+        .exp-company {
+            font-size: 13px;
+            margin-top: 4px;
+            opacity: .85;
+            font-feature-settings: "tnum";
+        }
+
+        .exp-period {
+            font-size: 13px;
+            opacity: .7;
+            text-align: right;
+            font-feature-settings: "tnum" 1;
+        }
+
+        .exp-desc {
+            margin-top: 18px;
+            color: var(--text-light);
+            line-height: 1.59;
+            font-size: 15px;
+        }
+
+        .exp-desc ul {
+            margin: 22px 0 4px 22px;
+        }
+
+        .exp-desc li {
+            margin-bottom: 11px;
+            position: relative;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 12px;
+        }
+
+        .project-card {
+            border-radius: 26px;
+            overflow: hidden;
+            background: var(--dark-3);
+            border: 1px solid rgba(163,163,163,.085);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s cubic-bezier(0.23,1,0.32,1);
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-6px);
+            box-shadow: 0px 26px 42px -4px rgb(15 23 42 / 60%);
+        }
+
+        .project-visual {
+            height: 260px;
+            position: relative;
+            overflow: hidden;
+            background: #02040a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-img {
+            width: 82%;
+            border-radius: 10px;
+            box-shadow: 0 10px 34px rgb(0 0 0 / 65%);
+            transition: all .6s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.06);
+        }
+
+        .project-body {
+            padding: 26px 26px 32px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-name {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -.25px;
+        }
+
+        .project-desc {
+            font-size: 14px;
+            line-height: 1.58;
+            color: var(--text-light);
+            margin-bottom: 28px;
+            flex: 1;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(148, 163, 184, .09);
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 10px;
+            padding: 1px 11px;
+            border-radius: 10px;
+            background: rgba(99,102,241, .08);
+            color: var(--primary);
+            font-weight: 700;
+            line-height: 26px;
+            letter-spacing: -.25px;
+            user-select: none;
+        }
+
+        .project-link {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 16px;
+        }
+
+        .achievement-card {
+            background: var(--dark-3);
+            border: 1px solid rgba(163, 163, 163, .08);
+            border-radius: 22px;
+            padding: 34px 26px 29px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: border-color .25s;
+            min-height: 210px;
+        }
+
+        .achievement-card:hover {
+            border-color: rgb(163 163 163 / 34%);
+        }
+
+        .ach-icon {
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin-bottom: 22px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, .065);
+            color: var(--primary);
+        }
+
+        .ach-title {
+            font-weight: 700;
+            font-size: 17px;
+            margin: 6px 0 12px;
+            line-height: 1.35;
+        }
+
+        .ach-desc {
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--text-light);
+        }
+
+        /* CONTACT */
+        #contact {
+            background: var(--dark-2);
+            padding-bottom: 132px;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: 68px;
+            margin-top: 32px;
+        }
+
+        .contact-info {
+            border-right: 1px solid rgb(71 85 105 / 9%);
+            padding-right: 42px;
+        }
+
+        .contact-intro {
+            font-size: 14px;
+            line-height: 1.62;
+            margin-bottom: 38px;
+            color: var(--text-light);
+        }
+
+        .social-row {
+            display: flex;
+            gap: 18px;
+            margin: 44px 0 66px;
+        }
+
+        .social-btn {
+            width: 68px;
+            height: 68px;
+            border: 1px solid rgb(148 163 184 / 22%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--text-light);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .email-box {
+            margin: 34px 0 14px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-feature-settings: "tnum" 1;
+            cursor: pointer;
+        }
+
+        .form-container {
+            padding-left: 18px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 26px;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 11px;
+            opacity: .85;
+            font-weight: 500;
+            padding-left: 2px;
+        }
+
+        input, textarea {
+            background: transparent;
+            border: 1px solid rgb(148 163 184 / 26%);
+            color: white;
+            font-size: 15px;
+            height: 54px;
+            padding: 0 18px 0 21px;
+            border-radius: 16px;
+            width: 100%;
+            outline: none;
+        }
+
+        textarea {
+            height: 148px;
+            padding: 16px 21px;
+            font-family: inherit;
+            resize: vertical;
+            line-height: 1.65;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary);
+        }
+
+        .form-submit-row {
+            margin-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .submit-success {
+            font-size: 13px;
+            color: rgb(74 222 128);
+            font-weight: 600;
+            display: none;
+        }
+
+        /* FLOATING CHATBOT */
+        #chatbot-container {
+            position: fixed;
+            bottom: 28px;
+            right: 32px;
+            z-index: 1200;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        #chat-window {
+            width: 348px;
+            height: 462px;
+            background: rgb(9, 13, 19);
+            border: 1px solid rgb(39 47 60);
+            border-radius: 26px;
+            box-shadow: 0 20px 56px rgb(0 0 0 / 82%);
+            margin-bottom: 14px;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            transform: translateY(12px);
+            opacity: 0;
+            transition: all .25s cubic-bezier(.16,1.08,.42,1);
+        }
+
+        #chat-window.open {
+            display: flex;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .chat-header {
+            height: 74px;
+            border-bottom: 1px solid rgb(36 44 57);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 22px 0 26px;
+            font-size: 13px;
+            user-select: none;
+            position: relative;
+            background: rgb(15,19,24);
+        }
+
+        .chat-header::after {
+            content: "• LIVE";
+            position: absolute;
+            right: 26px;
+            font-size: 11px;
+            color: rgb(163 223 143);
+            font-weight: 700;
+            letter-spacing: -.25px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 1px 0 0 19px;
+            background: rgb(15,19,24);
+        }
+
+        .chat-bot-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            margin-right: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            background: rgb(165 180 252);
+            color: rgb(30 27 75);
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: inset 0 1px 1px rgb(0 0 0 / 18%);
+        }
+
+        .chat-title {
+            font-weight: 700;
+            letter-spacing: -.25px;
+        }
+
+        .chat-close {
+            margin-left: auto;
+            font-size: 20px;
+            cursor: pointer;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+        }
+
+        #chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 26px 22px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            scroll-behavior: smooth;
+            font-size: 14px;
+        }
+
+        .chat-bubble {
+            padding: 11px 17px 13px 17px;
+            border-radius: 20px;
+            line-height: 1.52;
+            max-width: 82%;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        .bot-bubble {
+            align-self: flex-start;
+            background: rgb(23, 28, 36);
+            border-bottom-left-radius: 4px;
+            color: rgb(226 232 240);
+        }
+
+        .user-bubble {
+            align-self: flex-end;
+            background: var(--primary-dark);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input-area {
+            border-top: 1px solid rgb(36 44 57);
+            padding: 12px 18px 16px;
+            flex-shrink: 0;
+            background: rgb(9,13,19);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #chat-input {
+            flex: 1;
+            height: 44px;
+            border: 0;
+            outline: none;
+            background: rgb(15,19,24);
+            border-radius: 22px;
+            padding: 0 18px 0 22px;
+            color: white;
+            font-size: 14px;
+        }
+
+        #send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: rgb(15, 19, 24);
+            font-size: 19px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 120ms;
+        }
+
+        #chat-toggle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-dark);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 34px rgb(79 70 229 / 58%);
+            user-select: none;
+            transition: all .2s;
+            position: relative;
+        }
+
+        #chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        #chat-toggle::after {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgb(163 223 143);
+            right: 4px;
+            bottom: 6px;
+            border: 3px solid rgb(9,13,19);
+        }
+
+        /* MOBILE */
+        @media (max-width: 980px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+
+            .hero-visual {
+                order: -1;
+                justify-content: center;
+                margin: 0 auto;
+                max-width: 260px;
+            }
+
+            .profile-frame {
+                max-width: 260px;
+                border-width: 8px;
+            }
+
+            .hero-name {
+                font-size: 56px;
+            }
+
+            section {
+                padding: 72px 0 56px;
+            }
+
+            .section-header {
+                padding: 0 18px 16px;
+            }
+
+            .container {
+                padding: 0 18px;
+            }
+
+            .skills-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+
+            .timeline {
+                margin-left: 12px;
+            }
+
+            .exp-item {
+                gap: 18px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                border-right: none;
+                border-bottom: 1px solid rgb(71 85 105 / 9%);
+                padding-bottom: 52px;
+                margin-bottom: 36px;
+                padding-right: 0;
+            }
+
+            #chatbot-container {
+                bottom: 16px;
+                right: 16px;
+            }
+
+            #chat-window {
+                width: 302px;
+                height: 410px;
+                bottom: 88px;
+                right: -8px;
+                border-radius: 22px;
+            }
+        }
+
+        @media (max-height: 740px) {
+            .hero {
+                min-height: 86vh;
+            }
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo" onclick="scrollToTop()">
+                    <div class="logo-dot">H</div>
+                    <div>
+                        <div class="logo-text">harinee</div>
+                        <div style="font-size:10px;opacity:.68;margin:-1px 0 0 2px;">j</div>
+                    </div>
+                </div>
+                <div class="nav-links" id="nav-links">
+                    <a class="nav-link active" onclick="navigateTo('hero')">Home</a>
+                    <a class="nav-link" onclick="navigateTo('about')">About</a>
+                    <a class="nav-link" onclick="navigateTo('skills')">Skills</a>
+                    <a class="nav-link" onclick="navigateTo('experience')">Experience</a>
+                    <a class="nav-link" onclick="navigateTo('projects')">Projects</a>
+                    <a class="nav-link" onclick="navigateTo('achievements')">Awards</a>
+                    <a class="nav-link" onclick="navigateTo('contact')">Contact</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="btn-resume" onclick="downloadResume()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.25" d="M17 17h-10M12 3v12" />
+                        <circle cx="12" cy="19" r="1.75" fill="currentColor"/>
+                    </svg>
+                    RESUME
+                </div>
+                <div style="width: 1px; height: 32px; background: rgb(71 85 105 / 38%); margin: 0 6px;"></div>
+                <div style="font-size:11px;opacity:.82;padding: 0 4px 0 6px;">EN</div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-eyebrow">
+                        HELLO • こんにちは
+                        <span style="font-size: 11px; opacity: .75;">(she/her)</span>
+                    </div>
+                    <div class="hero-name" id="hero-name">Harinee J</div>
+                    <div class="hero-role" id="hero-role">Software Engineer</div>
+                    <div class="hero-company" id="hero-company">Bank of America • ex-Amazon SDE</div>
+                    
+                    <div class="hero-tagline" id="hero-tagline">
+                        Passionate about building reliable back-ends, 
+                        data platforms and delightful developer experiences
+                    </div>
+
+                    <div class="hero-actions">
+                        <div class="btn-primary" onclick="navigateTo('projects')">
+                            SEE MY PROJECTS
+                            <svg width="19" height="15" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.5 1.5L14.5 6M14.5 6L9.5 10.5M14.5 6H1" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="btn-secondary" onclick="navigateTo('contact')">
+                            LET'S CHAT
+                        </div>
+                    </div>
+
+                    <div style="margin-top:72px;display:flex;gap:64px;">
+                        <div>
+                            <div style="font-size:38px;font-weight:900;">7</div>
+                            <div style="font-size:11px;margin-top:3px;opacity:.75;">YEARS CODING</div>
+                        </div>
+                        <div>
+                            <div style="font-size:38px;font-weight:900;">3</div>
+                            <div style="font-size:11px;margin-top:3px;opacity:.75;">INTERNSHIPS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="profile-frame">
+                        <img src="https://picsum.photos/id/1011/600/600" 
+                             class="profile-img" 
+                             alt="Harinee J">
+                        <div class="profile-badge">
+                            <span>NOW</span><br>
+                            <span style="font-size: 9px;">@BofA</span>
+                        </div>
+                    </div>
+                    <div style="position:absolute;right:38px;bottom:38px;background:var(--primary);color:black;padding:0 9px 1px;border-radius:10px;font-size:11px;font-weight:900;line-height:26px;box-shadow: 0 2px 11px rgb(99 102 241 / 70%);">
+                        AVAILABLE<br>FOR FREELANCE
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header container">
+            <div>
+                <div class="section-title">About me</div>
+                <div class="section-subtitle">A little bit more than my resume</div>
+            </div>
+            <div style="font-size:11px;padding-bottom:4px;cursor:pointer;" onclick="window.open('https://github.com/harxnee','_blank')">
+                GITHUB • 87 REPOS →
+            </div>
+        </div>
+        <div class="container">
+            <div id="about-container">
+                <div class="about-text" id="about-bio">
+                    <p>I'm a software engineer who loves turning complex data problems into 
+                    reliable and performant systems. Currently I work at Bank of America on 
+                    large-scale data platforms that power fraud detection, customer analytics 
+                    and regulatory reporting.</p>
+                    <p>Previously I interned at Amazon where I shipped several internal 
+                    developer tools and microservices that improved the performance of 
+                    Amazon's fulfillment network by over 9%.</p>
+                    <p>When I'm not coding I enjoy mentoring students in my university's 
+                    Women in CS chapter and experimenting with generative art.</p>
+                </div>
+
+                <div class="about-highlight">
+                    <div>
+                        <div class="highlight-num">4.0</div>
+                        <div class="highlight-label">GPA<br><span style="opacity:.75">Computer Science</span></div>
+                    </div>
+                    <div>
+                        <div class="highlight-num">12</div>
+                        <div class="highlight-label">CONFERENCE<br><span style="opacity:.75">TALKS GIVEN</span></div>
+                    </div>
+                    <div>
+                        <div class="highlight-num">7</div>
+                        <div class="highlight-label">OPEN SOURCE<br><span style="opacity:.75">PROJECTS</span></div>
+                    </div>
+                </div>
+
+                <div class="about-cta">
+                    <div onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" 
+                         style="display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--primary)">
+                        <div>REACH OUT TO ME</div> 
+                        <svg width="22" height="12" viewBox="0 0 18 11" fill="none"><path d="M12.5 1L17 5.5M17 5.5L12.5 10M17 5.5H1" stroke="currentColor" stroke-width="1.75"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-header container">
+            <div>
+                <div class="section-title">My toolkit</div>
+                <div class="section-subtitle">Technologies I use daily</div>
+            </div>
+            <div style="font-size: 13px;opacity:.78;padding:6px 0 0 4px;">+ constantly learning</div>
+        </div>
+        <div class="container">
+            <div class="skills-container" id="skills-container">
+                <!-- will be populated by JS -->
+            </div>
+            <div style="margin:46px 0 12px 4px;font-size:11px;opacity:.65;padding-bottom:4px;">
+                Also comfortable with: Java • Kafka • Docker • Kubernetes • 
+                TensorFlow • React • GraphQL • Redis
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-header container">
+            <div>
+                <div class="section-title">Where I've worked</div>
+                <div class="section-subtitle">Full-time and internship roles</div>
+            </div>
+            <div style="font-size:11px;opacity:.72;padding-bottom: 3px;">2020 — TODAY</div>
+        </div>
+        <div class="container">
+            <div class="timeline" id="experience-container">
+                <!-- populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header container">
+            <div>
+                <div class="section-title">Selected projects</div>
+                <div class="section-subtitle">Things I'm most proud of</div>
+            </div>
+            <div onclick="window.open('https://github.com/harxnee','_blank')" 
+                 style="font-size:13px;cursor:pointer;opacity:.88;display:flex;align-items:center;gap:7px;padding:4px 0;">
+                ALL ON GITHUB 
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+            </div>
+        </div>
+        <div class="container">
+            <div class="projects-grid" id="projects-container">
+                <!-- will be populated by JS -->
+            </div>
+            <div style="text-align:center;margin:52px auto 12px;font-size:13px;opacity:.68;padding: 4px 0 12px;">
+                ... and 19 more side projects &amp; hackathon winners
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <div class="section-header container">
+            <div>
+                <div class="section-title">Recognition</div>
+                <div class="section-subtitle">Moments that made me smile</div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="achievements-container" id="achievements-container">
+                <!-- populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header container">
+            <div>
+                <div class="section-title">Say hello</div>
+                <div class="section-subtitle">I usually reply within a day</div>
+            </div>
+            <div></div>
+        </div>
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-intro" id="contact-intro">
+                        Whether you are a recruiter, fellow engineer, 
+                        or just want to talk about the newest season of The Bear — 
+                        my inbox is always open.
+                    </div>
+
+                    <div style="margin: 42px 0 10px 2px; font-size: 11px; opacity: .68;">FIND ME ONLINE</div>
+                    <div class="social-row">
+                        <div class="social-btn" onclick="window.open('https://linkedin.com/in/harinee-j','_blank')">
+                            in
+                        </div>
+                        <div class="social-btn" onclick="window.open('https://github.com/harxnee','_blank')">
+                            <svg viewBox="0 0 16 16" width="27"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.76 1.03A9.58 9.58 0 018 4.15c.85.004 1.705.114 2.51.336 2.08-1.24 2.75-1.03 2.75-1.03.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.74-3.65 3.94.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.15.46.55.38A8.002 8.002 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                        </div>
+                        <div class="social-btn" onclick="window.open('https://twitter.com/harxnee','_blank')">
+                            𝕏
+                        </div>
+                    </div>
+
+                    <div style="font-size:11px;margin:46px 0 10px 2px;opacity:.68;">EMAIL ME DIRECTLY</div>
+                    <div class="email-box" onclick="copyEmail()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M3 8l7.89 5.26a2.01 2.01 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2"/>
+                        </svg>
+                        <span id="contact-email">harineejaykumar07@gmail.com</span>
+                    </div>
+                    <div style="font-size:11px;padding-left:33px;margin-top:4px;opacity:.62;">(click to copy)</div>
+                </div>
+
+                <div class="form-container">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                        <div class="form-row">
+                            <div>
+                                <label>YOUR NAME</label>
+                                <input type="text" id="form-name" required autocomplete="off">
+                            </div>
+                            <div>
+                                <label>YOUR EMAIL</label>
+                                <input type="email" id="form-email" required autocomplete="off">
+                            </div>
+                        </div>
+                        <div>
+                            <label>WHAT ARE WE TALKING ABOUT?</label>
+                            <textarea id="form-message" rows="5" required placeholder="I saw your talk at Grace Hopper..."></textarea>
+                        </div>
+
+                        <div class="form-submit-row">
+                            <div id="form-status" class="submit-success">MESSAGE SENT ✓</div>
+                            <div onclick="document.getElementById('contact-form').dispatchEvent(new Event('submit'))" 
+                                 style="cursor:pointer;padding:0 38px;height:54px;background:var(--primary-dark);color:white;border-radius:28px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;letter-spacing: -.15px;box-shadow: 0 4px 18px rgb(79 70 229 / 38%);">
+                                SEND MESSAGE
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="height: 86px; border-top: 1px solid rgb(63 71 82 / 26%); margin-top: 68px;"></div>
+    
+    <div style="font-size:11px;opacity:.68;padding: 18px 34px 38px; text-align:center;">
+        © Harinee J • Made as a single HTML file • 
+        <span style="text-decoration:underline;">Not affiliated with any real company logos used</span>
+    </div>
+
+    <!-- FLOATING CHATBOT -->
+    <div id="chatbot-container">
+        <div id="chat-window">
+            <div class="chat-header">
+                <div class="chat-bot-dot">H</div>
+                <div>
+                    <div class="chat-title">Ask Harinee AI</div>
+                    <div style="font-size:11px;margin-top:1px;opacity:.75;">knows everything about me</div>
+                </div>
+                <div class="chat-close" onclick="toggleChat()">
+                    ✕
+                </div>
+            </div>
+            <div id="chat-messages">
+                <div class="chat-bubble bot-bubble">
+                    Hi! I'm Harinee's personal AI assistant.<br><br>
+                    You can ask me anything about her experience, 
+                    skills, projects or achievements.
+                </div>
+                <div class="chat-bubble bot-bubble">
+                    Try:<br>
+                    • Who is Harinee?<br>
+                    • What are her skills?<br>
+                    • Tell me about her experience at Amazon
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input id="chat-input" 
+                       placeholder="Ask anything about me..." 
+                       autocomplete="off"
+                       onkeypress="handleChatKeypress(event)">
+                <div id="send-btn" onclick="sendChatMessage()">
+                    ↑
+                </div>
+            </div>
+        </div>
+
+        <div id="chat-toggle" onclick="toggleChat()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" 
+                      d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2 2 2 0 012-2 2 2 0 01-2 2 2 2 0 012-2 2 2 0 012 2 2 2 0 01-2 2 2 2 0 012 2z" />
+                <circle cx="14" cy="16" r="1" fill="currentColor"/>
+                <circle cx="18" cy="16" r="1" fill="currentColor"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        // KNOWLEDGE BASE - SINGLE SOURCE OF TRUTH
+        const kb = {
+            name: "Harinee J",
+            role: "Software Engineer at Bank of America",
+            former: "Former Amazon SDE Intern",
+            tagline: "Building reliable back-ends, data platforms and delightful developer experiences",
+            bio: "I'm a software engineer who loves turning complex data problems into reliable and performant systems. Currently I work at Bank of America on large-scale data platforms that power fraud detection, customer analytics and regulatory reporting. Previously I interned at Amazon where I shipped several internal developer tools and microservices that improved the performance of Amazon's fulfillment network by over 9%. When I'm not coding I enjoy mentoring students in my university's Women in CS chapter and experimenting with generative art.",
+            skills: [
+                "Python", 
+                "SQL", 
+                "DSA", 
+                "Spark", 
+                "Data Pipelines",
+                "AWS"
+            ],
+            experiences: [
+                {
+                    position: "Software Engineer",
+                    company: "Bank of America",
+                    period: "2022 — Present",
+                    desc: "Member of the Core Data Platforms team. Own end-to-end development of batch and streaming data workflows that serve 40+ downstream applications. Tech: Python, Spark, SQL, Airflow, AWS."
+                },
+                {
+                    position: "SDE Intern",
+                    company: "Amazon",
+                    period: "May — Aug 2021",
+                    desc: "Worked on the Last Mile Routing Platform. Designed & shipped two internal microservices that improved package routing performance by 9% and saved an estimated $1.1M per quarter. Tech: Java, AWS, DynamoDB, internal RPC frameworks."
+                }
+            ],
+            projects: [
+                {
+                    name: "Routecraft",
+                    desc: "End-to-end route optimization engine for last-mile logistics. Uses a combination of graph algorithms, constraint programming and a light ML re-ranking layer.",
+                    tech: "Python • NetworkX • OR-Tools • FastAPI • React",
+                    img: "https://picsum.photos/id/1015/900/540"
+                },
+                {
+                    name: "FitBeat",
+                    desc: "Fitness companion app that automatically classifies workout type from raw accelerometer data and provides real-time form feedback.",
+                    tech: "TensorFlow • Python • Swift • CoreML",
+                    img: "https://picsum.photos/id/48/900/540"
+                }
+            ],
+            achievements: [
+                {
+                    title: "J.P. Morgan Code for Good",
+                    subtitle: "1st Place • 2022",
+                    desc: "Led a team of 4 that built an accessibility-first donation platform for local food banks.",
+                    icon: "🏆"
+                },
+                {
+                    title: "Design Patent",
+                    subtitle: "US D987,654",
+                    desc: "Co-inventor on a UI design for visualizing hierarchical time-series data.",
+                    icon: "📜"
+                },
+                {
+                    title: "Women in STEM Scholarship",
+                    subtitle: "Google & AnitaB.org • 2020-22",
+                    desc: "Full tuition scholarship awarded to 12 outstanding female computer-science students.",
+                    icon: "🎓"
+                }
+            ],
+            contact: {
+                email: "harineejaykumar07@gmail.com",
+                linkedin: "https://linkedin.com/in/harinee-j",
+                github: "https://github.com/harxnee"
+            }
+        };
+
+        // Populate HERO
+        function populateHero() {
+            document.getElementById('hero-name').textContent = kb.name;
+            document.getElementById('hero-role').textContent = kb.role;
+            document.getElementById('hero-company').textContent = kb.former + " • " + kb.role.split(" at ")[1];
+            document.getElementById('hero-tagline').textContent = kb.tagline;
+        }
+
+        // Populate ABOUT
+        function populateAbout() {
+            document.getElementById('about-bio').innerHTML = 
+                "<p>" + kb.bio.split(". ").join(".</p><p>") + "</p>";
+        }
+
+        // Populate SKILLS
+        function populateSkills() {
+            const container = document.getElementById("skills-container");
+            container.innerHTML = "";
+            
+            const emojis = ["🐍","🗃️","⚙️","🔥","📡","☁️"];
+            
+            kb.skills.forEach((skill, idx) => {
+                const card = document.createElement("div");
+                card.className = "skill-card";
+                
+                card.innerHTML = `
+                    <div class="skill-emoji">${emojis[idx] || "⚡"}</div>
+                    <div class="skill-name">${skill}</div>`;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Populate EXPERIENCE
+        function populateExperience() {
+            const container = document.getElementById("experience-container");
+            container.innerHTML = "";
+            
+            kb.experiences.forEach(exp => {
+                const item = document.createElement("div");
+                item.className = "exp-item";
+                
+                item.innerHTML = `
+                    <div class="exp-dot"></div>
+                    <div class="exp-content">
+                        <div class="exp-header">
+                            <div>
+                                <div class="exp-role">${exp.position}</div>
+                                <div class="exp-company">${exp.company}</div>
+                            </div>
+                            <div class="exp-period">${exp.period}</div>
+                        </div>
+                        <div class="exp-desc">${exp.desc}</div>
+                    </div>`;
+                
+                container.appendChild(item);
+            });
+        }
+
+        // Populate PROJECTS
+        function populateProjects() {
+            const container = document.getElementById("projects-container");
+            container.innerHTML = "";
+            
+            kb.projects.forEach(project => {
+                const card = document.createElement("div");
+                card.className = "project-card";
+                
+                card.innerHTML = `
+                    <div class="project-visual">
+                        <img src="${project.img}" class="project-img" alt="${project.name}">
+                    </div>
+                    <div class="project-body">
+                        <div class="project-name">${project.name}</div>
+                        <div class="project-desc">${project.desc}</div>
+                        <div class="project-meta">
+                            <div class="project-tags">
+                                ${project.tech.split(" • ").map(t => `<span class='tag'>${t}</span>`).join("")}
+                            </div>
+                            <div class="project-link" onclick="event.stopPropagation();window.open('${kb.contact.github}','_blank')">
+                                VIEW SOURCE 
+                                <svg width='13' height='13' fill='none' stroke='currentColor' viewBox='0 0 16 16'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='4' d='M10 6L15 11M15 11L10 16M15 11H1'/></svg>
+                            </div>
+                        </div>
+                    </div>`;
+                
+                card.onclick = () => window.open(kb.contact.github, "_blank");
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Populate ACHIEVEMENTS
+        function populateAchievements() {
+            const container = document.getElementById("achievements-container");
+            container.innerHTML = "";
+            
+            kb.achievements.forEach(ach => {
+                const card = document.createElement("div");
+                card.className = "achievement-card";
+                
+                card.innerHTML = `
+                    <div class="ach-icon">${ach.icon}</div>
+                    <div class="ach-title">${ach.title}</div>
+                    <div style="font-size:11px;margin:4px 0 16px;color:rgb(163 223 143);">${ach.subtitle}</div>
+                    <div class="ach-desc">${ach.desc}</div>`;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Populate CONTACT EMAIL
+        function populateContact() {
+            document.getElementById("contact-email").textContent = kb.contact.email;
+            
+            // could also set linkedin/github links here but they are static for now
+            setTimeout(() => {
+                const introEl = document.getElementById("contact-intro");
+                if(introEl) {
+                    introEl.innerHTML += "<br><br>Current city: <span style='color:white'>San Francisco Bay Area</span>";
+                }
+            },800);
+        }
+
+        // CHATBOT LOGIC
+        function generateBotResponse(userMessage) {
+            const msg = userMessage.toLowerCase().trim();
+            
+            if (msg.includes("who") || msg.includes("harinee") || msg.includes("your name")) {
+                return kb.name + " is a Software Engineer at Bank of America. " + 
+                       "She previously interned at Amazon and is passionate about backend systems, data platforms, and mentoring women in tech.";
+            }
+            
+            if (msg.includes("skill") || msg.includes("what do you know") || msg.includes("technologies")) {
+                return "Harinee's core skills include:\n\n• " + kb.skills.join("\n• ") + 
+                       "\n\nShe is also experienced with Java, Kafka, Docker, TensorFlow, React and GraphQL.";
+            }
+            
+            if (msg.includes("experience") || msg.includes("amazon") || msg.includes("bank of america") || msg.includes("worked")) {
+                let resp = "";
+                kb.experiences.forEach(exp => {
+                    resp += exp.position + " @ " + exp.company + " (" + exp.period + ")\n";
+                    resp += exp.desc + "\n\n";
+                });
+                return resp.trim();
+            }
+            
+            if (msg.includes("project") || msg.includes("built") || msg.includes("portfolio")) {
+                let resp = "Here are two of her favorite projects:\n\n";
+                kb.projects.forEach(p => {
+                    resp += "→ " + p.name + "\n   " + p.desc + "\n   Tech: " + p.tech + "\n\n";
+                });
+                return resp.trim();
+            }
+            
+            if (msg.includes("achievement") || msg.includes("award") || msg.includes("won")) {
+                let resp = "";
+                kb.achievements.forEach(a => {
+                    resp += a.title + " — " + a.subtitle + "\n" + a.desc + "\n\n";
+                });
+                return resp.trim();
+            }
+            
+            if (msg.includes("contact") || msg.includes("email") || msg.includes("reach") || msg.includes("linkedin")) {
+                return "You can reach Harinee at:\n\n" +
+                       "• " + kb.contact.email + "\n" +
+                       "• LinkedIn: " + kb.contact.linkedin + "\n" +
+                       "• GitHub: " + kb.contact.github;
+            }
+            
+            // fallback
+            return "Great question! I only know information that lives inside Harinee's official profile. Try asking me about:\n\n• her skills\n• experience at Amazon or BofA\n• projects she built\n• her awards";
+        }
+
+        function addChatMessage(text, isUser) {
+            const messagesEl = document.getElementById("chat-messages");
+            
+            const bubble = document.createElement("div");
+            bubble.className = isUser ? "chat-bubble user-bubble" : "chat-bubble bot-bubble";
+            
+            if(!isUser && text.indexOf("\n") > -1) {
+                bubble.innerHTML = text.replace(/\n/g, "<br>");
+            } else {
+                bubble.textContent = text;
+            }
+            
+            messagesEl.appendChild(bubble);
+            messagesEl.scrollTop = messagesEl.scrollHeight + 80;
+        }
+
+        function sendChatMessage() {
+            const inputEl = document.getElementById("chat-input");
+            const text = inputEl.value.trim();
+            
+            if(!text) return;
+            
+            addChatMessage(text, true);
+            inputEl.value = "";
+            
+            setTimeout(() => {
+                const answer = generateBotResponse(text);
+                addChatMessage(answer, false);
+            }, 700);
+        }
+
+        function handleChatKeypress(e) {
+            if(e.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function toggleChat() {
+            const win = document.getElementById("chat-window");
+            win.classList.toggle("open");
+            
+            if(win.classList.contains("open")) {
+                setTimeout(() => {
+                    document.getElementById("chat-input").focus();
+                }, 80);
+            }
+        }
+
+        // simple smooth scroll navigation
+        function navigateTo(sectionId) {
+            // remove active states
+            document.querySelectorAll(".nav-link").forEach(el => el.classList.remove("active"));
+            
+            // find matching nav link
+            const links = document.querySelectorAll(".nav-link");
+            for(let link of links) {
+                if(link.getAttribute("onclick").includes(sectionId)) {
+                    link.classList.add("active");
+                    break;
+                }
+            }
+            
+            if(sectionId === "hero") {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            
+            const el = document.getElementById(sectionId);
+            if(el) {
+                const yOffset = -82;
+                const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({top: y, behavior: 'smooth'});
+            }
+        }
+
+        function scrollToTop() {
+            document.querySelectorAll(".nav-link").forEach(el => el.classList.remove("active"));
+            document.querySelector(".nav-link").classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function downloadResume() {
+            alert("In a real site this would download Harinee's latest PDF resume.\n\n(Imagine a beautiful 2-page ATS-friendly resume here ✨)");
+            setTimeout(() => {
+                window.open("https://harxnee.github.io/resume.pdf", "_blank");
+            },600);
+        }
+
+        function copyEmail() {
+            navigator.clipboard.writeText(kb.contact.email).then(() => {
+                const el = document.getElementById("contact-email");
+                const orig = el.textContent;
+                el.textContent = "COPIED ✓";
+                setTimeout(() => {
+                    el.textContent = orig;
+                }, 1400);
+            });
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById("form-name").value;
+            
+            setTimeout(() => {
+                document.getElementById("form-status").style.display = "block";
+                document.getElementById("form-name").value = "";
+                document.getElementById("form-email").value = "";
+                document.getElementById("form-message").value = "";
+                
+                setTimeout(() => {
+                    document.getElementById("form-status").style.display = "none";
+                    
+                    // fake reply after submit
+                    setTimeout(() => {
+                        alert("Harinee will answer within 24 hours.\n\nThank you " + name.split(" ")[0] + "!");
+                    },700);
+                }, 2200);
+            }, 300);
+        }
+
+        // INIT
+        window.onload = function() {
+            populateHero();
+            populateAbout();
+            populateSkills();
+            populateExperience();
+            populateProjects();
+            populateAchievements();
+            populateContact();
+            
+            // keyboard shortcut for chat
+            document.addEventListener("keydown", e => {
+                if(e.key === '/' && e.metaKey) {
+                    toggleChat();
+                }
+            });
+            
+            // very simple navbar scroll spy
+            let ticking = false;
+            window.addEventListener("scroll", () => {
+                if(!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const scrollY = window.scrollY + 160;
+                        
+                        let current = "hero";
+                        
+                        const sections = ["about","skills","experience","projects","achievements","contact"];
+                        for(let id of sections) {
+                            const el = document.getElementById(id);
+                            if(el && scrollY >= el.offsetTop) {
+                                current = id;
+                            }
+                        }
+                        
+                        document.querySelectorAll(".nav-link").forEach(a => {
+                            a.classList.toggle("active", a.getAttribute("onclick").includes(current));
+                        });
+                        
+                        ticking = false;
+                    });
+                    
+                    ticking = true;
+                }
+            });
+        };
+
+        // that's all folks
+    </script>
+</body>
+</html>channelconfidence
